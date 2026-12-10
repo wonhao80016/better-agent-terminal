@@ -96,6 +96,45 @@ function applyResolvedPathLinks(html: string, links: Map<string, ResolvedPathLin
   return container.innerHTML
 }
 
+const COPY_LABEL = 'Copy'
+
+// Mermaid blocks are skipped: renderMermaidBlocks reads the <pre> textContent as diagram source.
+function addCodeCopyButtons(container: HTMLElement): void {
+  for (const pre of Array.from(container.querySelectorAll<HTMLPreElement>('pre:not(.mermaid)'))) {
+    if (pre.parentElement?.classList.contains('chat-code-block')) continue
+    const wrapper = document.createElement('div')
+    wrapper.className = 'chat-code-block'
+    pre.replaceWith(wrapper)
+    wrapper.appendChild(pre)
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'chat-code-copy-btn'
+    button.textContent = COPY_LABEL
+    button.title = 'Copy code block'
+    wrapper.appendChild(button)
+  }
+}
+
+const copyResetTimers = new WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>()
+
+function copyCodeBlock(button: HTMLButtonElement): void {
+  const pre = button.parentElement?.querySelector('pre')
+  if (!pre) return
+  const text = pre.querySelector('code')?.textContent ?? pre.textContent ?? ''
+  navigator.clipboard.writeText(text).then(() => {
+    button.textContent = '✓ Copied'
+    button.classList.add('copied')
+    const previous = copyResetTimers.get(button)
+    if (previous) clearTimeout(previous)
+    copyResetTimers.set(button, setTimeout(() => {
+      button.textContent = COPY_LABEL
+      button.classList.remove('copied')
+    }, 1500))
+  }).catch(error => {
+    void host.debug.log(`[ChatMarkdown] code block copy failed: ${String(error)}`)
+  })
+}
+
 function ChatMarkdownComponent({ text, cwd, className = 'claude-markdown', resolvePathLinks = true, cache = true }: ChatMarkdownProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [resolvedLinks, setResolvedLinks] = useState<Map<string, ResolvedPathLink>>(new Map())
@@ -156,7 +195,9 @@ function ChatMarkdownComponent({ text, cwd, className = 'claude-markdown', resol
   )
 
   useEffect(() => {
-    if (containerRef.current) return renderMermaidBlocks(containerRef.current)
+    if (!containerRef.current) return
+    addCodeCopyButtons(containerRef.current)
+    return renderMermaidBlocks(containerRef.current)
   }, [linkedHtml])
 
   return (
@@ -167,6 +208,13 @@ function ChatMarkdownComponent({ text, cwd, className = 'claude-markdown', resol
         dangerouslySetInnerHTML={{ __html: linkedHtml }}
         onClick={(e) => {
           const target = e.target as HTMLElement
+          const copyButton = target.closest('.chat-code-copy-btn') as HTMLButtonElement | null
+          if (copyButton) {
+            e.preventDefault()
+            e.stopPropagation()
+            copyCodeBlock(copyButton)
+            return
+          }
           const link = target.closest('a') as HTMLAnchorElement | null
           if (link?.href) {
             e.preventDefault()

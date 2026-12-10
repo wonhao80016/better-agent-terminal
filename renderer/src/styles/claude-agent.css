@@ -862,6 +862,11 @@
 .claude-markdown code { background: var(--bg-hover); padding: 0.1em 0.3em; border-radius: 3px; font-size: 0.85em; }
 .claude-markdown pre { background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 4px; padding: 8px 10px; overflow-x: auto; margin: 0.4em 0; }
 .claude-markdown pre code { background: none; padding: 0; border-radius: 0; font-size: 12px; line-height: 1.5; }
+.claude-markdown .chat-code-block { position: relative; }
+.claude-markdown .chat-code-copy-btn { position: absolute; top: 4px; right: 4px; padding: 2px 8px; font-size: 11px; line-height: 1.4; color: var(--text-secondary); background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; user-select: none; opacity: 0.55; transition: opacity 0.15s; }
+.claude-markdown .chat-code-block:hover .chat-code-copy-btn, .claude-markdown .chat-code-copy-btn:focus-visible { opacity: 1; }
+.claude-markdown .chat-code-copy-btn:hover { color: var(--text-primary); background: var(--bg-hover); }
+.claude-markdown .chat-code-copy-btn.copied { color: var(--success-color, #4caf50); opacity: 1; }
 
 .claude-markdown .mermaid-rendered { white-space: normal; }
 .claude-markdown .mermaid svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
