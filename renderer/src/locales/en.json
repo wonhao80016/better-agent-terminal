@@ -709,6 +709,8 @@
     "bg": "bg",
     "agentTreeTitle": "Agents",
     "agentTreeToggle": "Toggle agent tree",
+    "pinnedCollapse": "Collapse pinned messages",
+    "pinnedExpand": "Expand pinned messages",
     "agentTreeHide": "Hide",
     "workflowTag": "workflow",
     "agentsRunning": "{{count}} running",

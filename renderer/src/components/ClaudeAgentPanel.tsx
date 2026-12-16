@@ -56,6 +56,7 @@ import { AgentToolRow } from './AgentToolRow'
 import { buildAskUserQnA, formatAskUserPrompt, normalizePendingAskUser, summarizeAskUserInput, wrapPreviewHtml } from './AskUserQuestion.helpers'
 import { AgentAskUserQnA } from './AgentAskUserQnA'
 import { AgentActivityTree } from './AgentActivityTree'
+import { PinnedMessagesBar } from './PinnedMessagesBar'
 import { backgroundTasksOutsideTree, buildAgentTaskTree, countForegroundRunning, findAgentNode, formatAgentNodeElapsed, liveBackgroundIds, summarizeAgentTree, terminateLifecycleEntries, type TaskLifecycle } from '../lib/agent-task-tree'
 import { normalizeBackgroundTasks } from '../lib/background-activity'
 import { bindPanelActiveEvent, usePanelActivation, usePanelActiveEffect, type PanelActivation } from '../utils/panel-activation'
@@ -5496,16 +5497,7 @@ const ClaudeAgentPanelContent = memo(function ClaudeAgentPanelContent({ sessionI
           </div>
         )
       })()}
-      {pinnedMessages.length > 0 && (
-        <div className="claude-pinned-messages">
-          {pinnedMessages.map(msg => (
-            <div key={msg.id} className="claude-pinned-item" onClick={() => scrollToUserMsg(msg.id)}>
-              <span className="claude-pinned-dot" />
-              <span className="claude-pinned-text">{msg.content}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <PinnedMessagesBar messages={pinnedMessages} onSelect={scrollToUserMsg} t={t} />
       {(agentTreeSummary.total > 0 || backgroundTasks.length > 0) && agentTreeView !== 'hidden' && (
         <AgentActivityTree
           roots={agentTree}

@@ -706,6 +706,8 @@
     "bg": "背景",
     "agentTreeTitle": "代理",
     "agentTreeToggle": "切換代理樹",
+    "pinnedCollapse": "摺疊置頂訊息",
+    "pinnedExpand": "展開置頂訊息",
     "agentTreeHide": "隱藏",
     "workflowTag": "workflow",
     "agentsRunning": "{{count}} 執行中",

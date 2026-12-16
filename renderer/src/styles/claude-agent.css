@@ -22,6 +22,26 @@
   border-bottom: 1px solid var(--border-color);
   padding: 4px 8px 4px var(--claude-timeline-gutter);
   z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.claude-pinned-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.claude-pinned-toggle {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.claude-pinned-more {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: calc(var(--claude-font-size) - 2px);
+  color: var(--text-secondary);
 }
 
 .claude-pinned-item {

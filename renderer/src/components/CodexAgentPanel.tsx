@@ -57,6 +57,7 @@ import { SubagentTranscriptCache } from '../utils/subagent-transcript-cache'
 import { formatToolElapsed, toolRowLayout } from './CodexAgentPanel.helpers'
 import type { AutoContinueTrigger } from './CodexAgentPanel.helpers'
 import { AgentToolRow } from './AgentToolRow'
+import { PinnedMessagesBar } from './PinnedMessagesBar'
 import type { AttachedFile, AttachedImage, CodexAccountEntry, CodexAgentPanelProps, MessageItem, ModelInfo, PendingAskUser, PendingPermission, SessionMeta, SessionSummary, SlashCommandInfo } from './CodexAgentPanel.types'
 import { CodexTodoChecklist } from './CodexTodoChecklist'
 import { ReasoningSummary } from './ReasoningSummary'
@@ -4899,16 +4900,7 @@ const CodexAgentPanelContent = memo(function CodexAgentPanelContent({ sessionId,
           </div>
         )
       })()}
-      {pinnedMessages.length > 0 && (
-        <div className="claude-pinned-messages">
-          {pinnedMessages.map(msg => (
-            <div key={msg.id} className="claude-pinned-item" onClick={() => scrollToUserMsg(msg.id)}>
-              <span className="claude-pinned-dot" />
-              <span className="claude-pinned-text">{msg.content}</span>
-            </div>
-          ))}
-        </div>
-      )}
+      <PinnedMessagesBar messages={pinnedMessages} onSelect={scrollToUserMsg} t={t} />
       {activeTasks.length > 0 && (
         <div
           className="claude-active-tasks"

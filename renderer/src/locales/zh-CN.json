@@ -680,6 +680,8 @@
     "bg": "后台",
     "agentTreeTitle": "代理",
     "agentTreeToggle": "切换代理树",
+    "pinnedCollapse": "折叠置顶消息",
+    "pinnedExpand": "展开置顶消息",
     "agentTreeHide": "隐藏",
     "workflowTag": "workflow",
     "agentsRunning": "{{count}} 运行中",

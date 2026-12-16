@@ -689,6 +689,8 @@
     "bg": "BG",
     "agentTreeTitle": "エージェント",
     "agentTreeToggle": "エージェントツリーを切り替え",
+    "pinnedCollapse": "ピン留めメッセージを折りたたむ",
+    "pinnedExpand": "ピン留めメッセージを展開",
     "agentTreeHide": "非表示",
     "workflowTag": "ワークフロー",
     "agentsRunning": "{{count}}件実行中",
