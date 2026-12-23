@@ -1650,6 +1650,13 @@ struct ClaudeModelDef {
 /// Ordered newest-first — the picker renders the rows in this order.
 const CLAUDE_MODEL_TABLE: &[ClaudeModelDef] = &[
     ClaudeModelDef {
+        id: "claude-opus-5-6",
+        label: "Opus 5.6",
+        context_window: 1_000_000,
+        windows: &[Some(200_000), Some(300_000), None],
+        description: None,
+    },
+    ClaudeModelDef {
         id: "claude-fable-5-2",
         label: "Fable 5.2",
         context_window: 1_000_000,
@@ -1703,6 +1710,13 @@ const CLAUDE_MODEL_TABLE: &[ClaudeModelDef] = &[
         label: "Opus 4.6 (1M)",
         context_window: 1_000_000,
         windows: &[],
+        description: None,
+    },
+    ClaudeModelDef {
+        id: "claude-sonnet-5-6",
+        label: "Sonnet 5.6",
+        context_window: 1_000_000,
+        windows: &[Some(200_000), Some(300_000), None],
         description: None,
     },
     ClaudeModelDef {
@@ -6465,7 +6479,10 @@ mod tests {
             .iter()
             .map(|model| model["value"].as_str().unwrap())
             .collect::<Vec<_>>();
-        assert_eq!(values[0], "claude-fable-5-2:auto-compact-200k");
+        assert_eq!(values[0], "claude-opus-5-6:auto-compact-200k");
+        assert!(values.contains(&"claude-opus-5-6:auto-compact-300k"));
+        assert!(values.contains(&"claude-opus-5-6:1m"));
+        assert!(values.contains(&"claude-fable-5-2:auto-compact-200k"));
         assert!(values.contains(&"claude-fable-5-2:auto-compact-300k"));
         assert!(values.contains(&"claude-fable-5-2:1m"));
         assert!(values.contains(&"claude-opus-5-5:auto-compact-200k"));
@@ -6478,6 +6495,7 @@ mod tests {
         assert!(values.contains(&"claude-opus-4-8:auto-compact-200k"));
         assert!(values.contains(&"claude-opus-4-7:auto-compact-200k"));
         assert!(values.contains(&"claude-sonnet-4-6"));
+        assert!(values.contains(&"claude-sonnet-5-6:1m"));
         assert!(values.contains(&"claude-sonnet-5-5:1m"));
         assert!(values.contains(&"claude-haiku-5-5:auto-compact-200k"));
         assert!(values.contains(&"claude-haiku-5-5:auto-compact-300k"));

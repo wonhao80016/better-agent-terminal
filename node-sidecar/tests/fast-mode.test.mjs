@@ -50,7 +50,7 @@ try {
   for (const value of [undefined, '0', 'false', 'yes']) assert.equal(isFastModeDebugEnabled({ BAT_DEBUG: value }), false)
   for (const value of ['1', 'true', 'TRUE']) assert.equal(isFastModeDebugEnabled({ BAT_DEBUG: value }), true)
   assert.equal(supportsClaudeFastMode('claude-opus-5-5[1m]'), true)
-  for (const model of ['claude-opus-4-7', 'claude-sonnet-4-6', 'opus', 'custom']) assert.equal(supportsClaudeFastMode(model), false)
+  for (const model of ['claude-opus-5-6[1m]', 'claude-opus-4-7', 'claude-sonnet-4-6', 'opus', 'custom']) assert.equal(supportsClaudeFastMode(model), false)
 
   policy(true)
   delete process.env.BAT_DEBUG

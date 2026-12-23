@@ -3483,6 +3483,12 @@ async function inProcess() {
   // off it and strips it before the request goes out, so a bare id runs at
   // 200K and puts a 300K compact target above the window it must fire below.
   assert.equal(sdkModelForClaudeSelection('claude-sonnet-4-6'), 'claude-sonnet-4-6[1m]')
+  assert.equal(sdkModelForClaudeSelection('claude-opus-5-6'), 'claude-opus-5-6[1m]')
+  assert.equal(sdkModelForClaudeSelection('claude-opus-5-6:auto-compact-200k'), 'claude-opus-5-6[1m]')
+  assert.equal(sdkModelForClaudeSelection('claude-opus-5-6:auto-compact-300k'), 'claude-opus-5-6[1m]')
+  assert.equal(sdkModelForClaudeSelection('claude-opus-5-6:1m'), 'claude-opus-5-6[1m]')
+  assert.equal(sdkModelForClaudeSelection('claude-sonnet-5-6:auto-compact-200k'), 'claude-sonnet-5-6[1m]')
+  assert.equal(sdkModelForClaudeSelection('claude-sonnet-5-6:1m'), 'claude-sonnet-5-6[1m]')
   assert.equal(sdkModelForClaudeSelection('claude-opus-5-5'), 'claude-opus-5-5[1m]')
   assert.equal(sdkModelForClaudeSelection('claude-opus-5-5:auto-compact-200k'), 'claude-opus-5-5[1m]')
   assert.equal(sdkModelForClaudeSelection('claude-opus-5-5:auto-compact-300k'), 'claude-opus-5-5[1m]')

@@ -66,11 +66,23 @@ function main() {
   const rows = groupClaudeModelRows(CLAUDE_BUILTIN_MODELS)
 
   // New releases lead the picker without removing earlier model selections.
-  assert.deepEqual(rows.slice(0, 5).map(row => row.key), [
-    'claude-fable-5-2', 'claude-opus-5-5', 'claude-fable-5-1', 'claude-opus-5', 'claude-fable-5',
+  assert.deepEqual(rows.slice(0, 6).map(row => row.key), [
+    'claude-opus-5-6', 'claude-fable-5-2', 'claude-opus-5-5', 'claude-fable-5-1', 'claude-opus-5', 'claude-fable-5',
   ])
-  assert.equal(rows[0].label, 'Fable 5.2')
-  const fable52 = rows[0]
+  assert.equal(rows[0].label, 'Opus 5.6')
+  const opus56 = rows[0]
+  assert.deepEqual(opus56.options.map(o => o.label), ['200K', '300K', '1M'])
+  for (const option of opus56.options) {
+    const sdkModel = sdkModelForClaudeSelection(option.value)
+    assert.equal(sdkModel, 'claude-opus-5-6[1m]')
+    assert.equal(contextWindowForClaudeSelection(option.value), 1_000_000)
+    assert.equal(claudeSelectionForModelAndWindow(sdkModel, option.window), option.value,
+      'host session metadata must restore the selected Opus 5.6 compact window')
+  }
+  assert.equal(sdkModelForClaudeSelection('claude-opus-5-6'), 'claude-opus-5-6[1m]')
+
+  assert.equal(rows[1].label, 'Fable 5.2')
+  const fable52 = rows[1]
   assert.deepEqual(fable52.options.map(o => o.label), ['200K', '300K', '1M'])
   for (const option of fable52.options) {
     const sdkModel = sdkModelForClaudeSelection(option.value)
@@ -81,7 +93,7 @@ function main() {
   }
   assert.equal(sdkModelForClaudeSelection('claude-fable-5-2'), 'claude-fable-5-2[1m]')
 
-  const opus55 = rows[1]
+  const opus55 = rows[2]
   assert.deepEqual(opus55.options.map(o => o.label), ['200K', '300K', '1M'])
   for (const option of opus55.options) {
     const sdkModel = sdkModelForClaudeSelection(option.value)
@@ -107,7 +119,7 @@ function main() {
     `expected fewer rows than presets, got ${rows.length} vs ${CLAUDE_BUILTIN_MODELS.length}`,
   )
 
-  const fable51 = rows[2]
+  const fable51 = rows[3]
   assert.deepEqual(
     fable51.options.map(o => o.label),
     ['200K', '300K', '1M'],
@@ -142,6 +154,14 @@ function main() {
   assert.deepEqual(getClaudeModelPricing('claude-sonnet-5-5[1m]'), {
     input: 2, output: 10, cacheRead: 0.10, cacheWrite5m: 2.5, cacheWrite1h: 4,
   })
+  assert.deepEqual(getClaudeModelPricing('claude-sonnet-5-6[1m]'), {
+    input: 2, output: 10, cacheRead: 0.10, cacheWrite5m: 2.5, cacheWrite1h: 4,
+  }, 'Sonnet 5.6 must not inherit the Sonnet 5 cache-read price')
+  for (const model of ['claude-opus-5-6', ...opus56.options.map(o => o.value)]) {
+    assert.deepEqual(getClaudeModelPricing(model), {
+      input: 4, output: 20, cacheRead: 0.20, cacheWrite5m: 5, cacheWrite1h: 8,
+    }, `${model} must use Opus 5.6 pricing rather than the Opus 5 family fallback`)
+  }
   const haikuShort = getClaudeModelPricing('claude-haiku-5-5[1m]', 100_000)!
   assert.equal(haikuShort.input, 0.10)
   assert.equal(haikuShort.output, 0.50)
@@ -160,6 +180,11 @@ function main() {
   assert.ok(sonnet55, 'Sonnet 5.5 row should exist')
   assert.deepEqual(sonnet55!.options.map(o => o.label), ['200K', '300K', '1M'])
   assert.equal(rows.indexOf(sonnet55!) + 1, rows.findIndex(r => r.key === 'claude-sonnet-5'), 'Sonnet 5.5 sits directly above Sonnet 5')
+  const sonnet56 = rows.find(r => r.key === 'claude-sonnet-5-6')
+  assert.ok(sonnet56, 'Sonnet 5.6 row should exist')
+  assert.deepEqual(sonnet56!.options.map(o => o.label), ['200K', '300K', '1M'])
+  assert.equal(rows.indexOf(sonnet56!) + 1, rows.indexOf(sonnet55!), 'Sonnet 5.6 sits directly above Sonnet 5.5')
+  assert.equal(sdkModelForClaudeSelection('claude-sonnet-5-6:auto-compact-200k'), 'claude-sonnet-5-6[1m]')
 
   // Opus 4.7 is the widest model today (200K/300K/400K/1M).
   const opus47 = rows.find(r => r.key === 'claude-opus-4-7')
